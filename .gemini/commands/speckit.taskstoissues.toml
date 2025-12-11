@@ -1,0 +1,34 @@
+description = "Convert existing tasks into actionable, dependency-ordered GitHub issues for the feature based on available design artifacts."
+
+prompt = """
+---
+description: Convert existing tasks into actionable, dependency-ordered GitHub issues for the feature based on available design artifacts.
+tools: ['github/github-mcp-server/issue_write']
+---
+
+## Ввод пользователя
+
+```text
+$ARGUMENTS
+```
+
+Вы **ДОЛЖНЫ** принять во внимание ввод пользователя перед продолжением (если он не пустой).
+
+## План действий
+
+1. Запустите `.specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks` из корня репозитория и распарсите FEATURE_DIR и список AVAILABLE_DOCS. Все пути должны быть абсолютными. Для одинарных кавычек в аргументах, таких как "I'm Groot", используйте escape-синтаксис: например, 'I'\\''m Groot' (или двойные кавычки, если возможно: "I'm Groot").
+1. Из выполненного скрипта извлеките путь к **tasks**.
+1. Получите удаленный Git-репозиторий, выполнив:
+
+```bash
+git config --get remote.origin.url
+```
+
+> [!CAUTION]
+> ПРОДОЛЖАЙТЕ ВЫПОЛНЕНИЕ СЛЕДУЮЩИХ ШАГОВ ТОЛЬКО ЕСЛИ УДАЛЕННЫЙ РЕПОЗИТОРИЙ ЯВЛЯЕТСЯ GITHUB URL
+
+1. Для каждой задачи в списке используйте GitHub MCP сервер для создания новой задачи (issue) в репозитории, соответствующем удаленному Git-репозиторию.
+
+> [!CAUTION]
+> НИ ПРИ КАКИХ ОБСТОЯТЕЛЬСТВАХ НЕ СОЗДАВАЙТЕ ЗАДАЧИ В РЕПОЗИТОРИЯХ, КОТОРЫЕ НЕ СООТВЕТСТВУЮТ URL УДАЛЕННОГО РЕПОЗИТОРИЯ
+"""
