@@ -1,0 +1,15 @@
+﻿__pycache__/
+*.py[cod]
+*.class
+.Python
+env/
+venv/
+.venv/
+.env
+.DS_Store
+.vscode/
+*.log
+.specify/
+.claude
+.gemini
+ПРОДУКТОВЫЙ ОТЧЕТ_ TENDER-RADAR (MVP СТРАТЕГИЯ).md
